@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>네온 전광판 효과</title>
+<style>
+  body {
+    margin: 0;
+    background: black;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .marquee-wrapper {
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: black;
+  }
+
+  /* 위에서 비치는 하이라이트 밝기 낮춤 */
+  .marquee-wrapper::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(255,255,255,0.03) 0%,
+      rgba(255,255,255,0.03) 50%,
+      rgba(255,255,255,0) 100%
+    );
+    pointer-events: none;
+    mix-blend-mode: screen;
+    z-index: 3;
+  }
+
+  .marquee {
+    display: flex;
+    gap: 0;
+    animation: scroll 100s linear infinite;
+  }
+
+  .marquee img {
+    width: auto;
+    height: 14vw;
+    max-height: 200px;
+    object-fit: contain;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+    background: black;
+    filter:
+      brightness(0.9)
+      contrast(1.1)
+      drop-shadow(0 0 2px #0ff)
+      drop-shadow(0 0 5px #80ffff);
+    animation: flicker 0.15s infinite;
+  }
+
+  @keyframes flicker {
+    0%, 100% { opacity: 0.95; filter: brightness(0.9) contrast(1.1)
+      drop-shadow(0 0 2px #0ff)
+      drop-shadow(0 0 5px #80ffff); }
+    50% { opacity: 1; filter: brightness(0.95) contrast(1.12)
+      drop-shadow(0 0 3px #0ff)
+      drop-shadow(0 0 6px #80ffff); }
+  }
+
+  .marquee img::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(
+        0deg,
+        rgba(255,255,255,0.03) 0px,
+        rgba(255,255,255,0.03) 1px,
+        rgba(255,255,255,0.01) 2px
+      ),
+      linear-gradient(
+        to bottom,
+        rgba(255,255,255,0.1) 0%,
+        rgba(255,255,255,0.05) 40%,
+        rgba(255,255,255,0) 100%
+      );
+    mix-blend-mode: screen;
+    pointer-events: none;
+  }
+
+  @keyframes scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  @media (max-width: 768px) { .marquee img { height: 18vw; } }
+  @media (max-width: 480px) { .marquee img { height: 25vw; } }
+</style>
+</head>
+<body>
+
+<div class="marquee-wrapper">
+  <div class="marquee">
+    <!-- 최적화: 25개 이미지 + 루프용 복제 -->
+    <img src="https://i.imgur.com/xNSTQ4d.png" alt="">
+    <img src="https://i.imgur.com/1rfIqCR.png" alt="">
+    <img src="https://i.imgur.com/uYWfaNZ.png" alt="">
+    <img src="https://i.imgur.com/j5wjW33.png" alt="">
+    <img src="https://i.imgur.com/0LNYaPK.png" alt="">
+    <img src="https://i.imgur.com/DtXOiuY.png" alt="">
+    <img src="https://i.imgur.com/Bx4bcF1.png" alt="">
+    <img src="https://i.imgur.com/pkiamNO.png" alt="">
+    <img src="https://i.imgur.com/0aEcuj6.png" alt="">
+    <img src="https://i.imgur.com/ox4XFz0.png" alt="">
+    <img src="https://i.imgur.com/e2x7ryS.png" alt="">
+    <img src="https://i.imgur.com/f2XvtN9.png" alt="">
+    <img src="https://i.imgur.com/gNlqoA1.png" alt="">
+    <img src="https://i.imgur.com/Yp85fv0.png" alt="">
+    <img src="https://i.imgur.com/HybNxFU.png" alt="">
+    <img src="https://i.imgur.com/cf8838S.png" alt="">
+    <img src="https://i.imgur.com/bpfb2E3.png" alt="">
+    <img src="https://i.imgur.com/NwG7K2v.png" alt="">
+    <img src="https://i.imgur.com/5ig1Q2w.png" alt="">
+    <img src="https://i.imgur.com/2vKlj6M.png" alt="">
+    <img src="https://i.imgur.com/as62ZZB.png" alt="">
+    <img src="https://i.imgur.com/wjaHce0.png" alt="">
+    <img src="https://i.imgur.com/UVBWzEs.png" alt="">
+    <img src="https://i.imgur.com/UF9UuJ0.png" alt="">
+    
+    <!-- 루프용 복제 -->
+    <img src="https://i.imgur.com/xNSTQ4d.png" alt="">
+    <img src="https://i.imgur.com/1rfIqCR.png" alt="">
+    <img src="https://i.imgur.com/uYWfaNZ.png" alt="">
+    <img src="https://i.imgur.com/j5wjW33.png" alt="">
+    <img src="https://i.imgur.com/0LNYaPK.png" alt="">
+    <img src="https://i.imgur.com/DtXOiuY.png" alt="">
+    <img src="https://i.imgur.com/Bx4bcF1.png" alt="">
+    <img src="https://i.imgur.com/pkiamNO.png" alt="">
+    <img src="https://i.imgur.com/0aEcuj6.png" alt="">
+    <img src="https://i.imgur.com/ox4XFz0.png" alt="">
+  </div>
+</div>
+
+</body>
+</html>
+
+
